@@ -7,8 +7,12 @@ setlocal
 
 set SCRIPT_DIR=%~dp0
 if "%SCRIPT_DIR:~-1%"=="\" set SCRIPT_DIR=%SCRIPT_DIR:~0,-1%
+:: QWEN3_BUILD_DIR moves the build folder: ggml nests deeply and can pass the 260-character path limit.
 set BUILD_DIR=%SCRIPT_DIR%\build_win
-set CMAKE=cmake
+if defined QWEN3_BUILD_DIR set "BUILD_DIR=%QWEN3_BUILD_DIR%"
+:: CMAKE_EXE can be set in the environment to override this default.
+if not defined CMAKE_EXE set "CMAKE_EXE=cmake"
+set CMAKE="%CMAKE_EXE%"
 set CONFIGS=Debug RelWithDebInfo
 if not "%~1"=="" set CONFIGS=%~1
 

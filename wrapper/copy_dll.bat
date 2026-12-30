@@ -6,6 +6,7 @@ setlocal
 :: Usage: copy_dll.bat [Debug|RelWithDebInfo]   (default: both)
 
 set BUILD_DIR=%~dp0build_win\bin
+if defined QWEN3_BUILD_DIR set "BUILD_DIR=%QWEN3_BUILD_DIR%\bin"
 set DEST_ROOT=%~dp0..\..\tobe-said-win\NativeLibs
 set CONFIGS=Debug RelWithDebInfo
 if not "%~1"=="" set CONFIGS=%~1
